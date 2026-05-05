@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "google-maps-ai-review-analyzer",
+    "title": "Google Maps AI Review Analyzer",
+    "description": "Extracts and summarizes local business reviews from Google Maps (summary: pros/cons + sentiment).",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "gpt-4o"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

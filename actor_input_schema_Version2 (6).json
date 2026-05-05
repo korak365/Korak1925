@@ -1,0 +1,67 @@
+{
+    "title": "Input schema of the Google Maps AI Review Analyzer",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Google Maps place/search URLs to start scraping (place pages or search results).",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://www.google.com/maps/search/restaurants+near+Seattle,+WA"
+                }
+            ]
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Maximum number of place pages to fetch.",
+            "default": 100
+        },
+        "maxReviewsPerPlace": {
+            "title": "Max Reviews per Place",
+            "type": "integer",
+            "description": "Maximum number of reviews to extract per place (set 1000+ for deep summaries).",
+            "default": 500
+        },
+        "minReviewLength": {
+            "title": "Minimum Review Length",
+            "type": "integer",
+            "description": "Minimum characters for a review to count toward analysis.",
+            "default": 20
+        },
+        "language": {
+            "title": "Review Language",
+            "type": "string",
+            "description": "Language code for reviews to analyze.",
+            "default": "en",
+            "enum": ["en", "es", "fr", "de", "it", "pt"]
+        },
+        "usePlaywright": {
+            "title": "Use Playwright (for JS-heavy pages)",
+            "type": "boolean",
+            "description": "Switch to a browser crawler for Google Maps pages (recommended).",
+            "default": false
+        },
+        "enableAISummarization": {
+            "title": "Enable AI Summarization",
+            "type": "boolean",
+            "description": "If true, prepare review bundles for summarization by an external LLM (no API call included).",
+            "default": true
+        },
+        "minReviewCountForSummary": {
+            "title": "Min Review Count For Summary",
+            "type": "integer",
+            "description": "Only compute pros/cons summaries if place has at least this many reviews.",
+            "default": 10
+        },
+        "occupancyDateRange": {
+            "title": "(Optional) Date Range for temporal analysis (start,end)",
+            "type": "array",
+            "description": "If performing seasonal analysis, specify date range (YYYY-MM-DD).",
+            "prefill": []
+        }
+    }
+}

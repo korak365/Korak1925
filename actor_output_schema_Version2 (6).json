@@ -1,0 +1,21 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the Google Maps AI Review Analyzer",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Overview",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "placeSummary": {
+            "type": "string",
+            "title": "Place Summaries",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=placeSummary"
+        },
+        "prosAndCons": {
+            "type": "string",
+            "title": "Pros and Cons",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=prosAndCons"
+        }
+    }
+}

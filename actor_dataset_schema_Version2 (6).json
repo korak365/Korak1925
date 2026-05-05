@@ -1,0 +1,56 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["searchUrl", "placesAnalyzed", "averageRating", "totalReviews", "scanDate"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "searchUrl": { "label": "Search URL", "format": "link" },
+                    "placesAnalyzed": { "label": "Places Analyzed", "format": "number" },
+                    "averageRating": { "label": "Avg Rating", "format": "number" },
+                    "totalReviews": { "label": "Total Reviews", "format": "number" },
+                    "scanDate": { "label": "Scan Date", "format": "date" }
+                }
+            }
+        },
+        "placeSummary": {
+            "title": "Place Summaries",
+            "transformation": {
+                "fields": ["placeName", "placeUrl", "rating", "totalReviews", "topPros", "topCons", "sentimentScore"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "placeName": { "label": "Place Name", "format": "text" },
+                    "placeUrl": { "label": "Place URL", "format": "link" },
+                    "rating": { "label": "Rating", "format": "number" },
+                    "totalReviews": { "label": "Total Reviews", "format": "number" },
+                    "topPros": { "label": "Top Pros", "format": "text" },
+                    "topCons": { "label": "Top Cons", "format": "text" },
+                    "sentimentScore": { "label": "Sentiment (-1 to 1)", "format": "number" }
+                }
+            }
+        },
+        "prosAndCons": {
+            "title": "Pros and Cons (detailed)",
+            "transformation": {
+                "fields": ["placeName", "type", "text", "frequency", "exampleQuote"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "placeName": { "label": "Place", "format": "text" },
+                    "type": { "label": "Pro/Con", "format": "text" },
+                    "text": { "label": "Text", "format": "text" },
+                    "frequency": { "label": "Frequency", "format": "number" },
+                    "exampleQuote": { "label": "Example Quote", "format": "text" }
+                }
+            }
+        }
+    }
+}
